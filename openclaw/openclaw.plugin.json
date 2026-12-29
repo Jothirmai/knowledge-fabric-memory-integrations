@@ -1,0 +1,89 @@
+{
+  "id": "sarvam-knowledge-fabric",
+  "name": "Sarvam Knowledge Fabric Memory",
+  "description": "Sarvam Knowledge Fabric memory: recall before each turn, each turn sent for extraction, and memory tools.",
+  "categories": [
+    "memory"
+  ],
+  "kind": "memory",
+  "activation": {
+    "onStartup": true
+  },
+  "contracts": {
+    "conversationAccess": [
+      "read"
+    ],
+    "tools": [
+      "memory_delete",
+      "memory_find",
+      "memory_modify",
+      "memory_read",
+      "memory_write"
+    ]
+  },
+  "toolMetadata": {
+    "memory_delete": {
+      "sideEffecting": true
+    },
+    "memory_modify": {
+      "sideEffecting": true
+    },
+    "memory_write": {
+      "sideEffecting": true
+    }
+  },
+  "uiHints": {
+    "apiKey": {
+      "label": "Knowledge Fabric API key",
+      "sensitive": true,
+      "placeholder": "sk_...",
+      "help": "Or set SARVAM_KNOWLEDGE_FABRIC_API_KEY in the Gateway's environment"
+    },
+    "collectionId": {
+      "label": "Memory collection id",
+      "help": "Leave empty to create a new memory; paste an existing id to reuse one, e.g. from another machine"
+    },
+    "userNames": {
+      "label": "Your names",
+      "help": "The names you go by, full name first"
+    },
+    "timeZone": {
+      "label": "Your time zone",
+      "help": "An IANA name such as Asia/Kolkata; used when the memory is created",
+      "placeholder": "Asia/Kolkata"
+    }
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "apiKey": {
+        "type": "string"
+      },
+      "baseUrl": {
+        "type": "string"
+      },
+      "collectionId": {
+        "type": "string"
+      },
+      "userNames": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "recallLimit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 20
+      },
+      "recallTimeoutMs": {
+        "type": "integer",
+        "minimum": 100
+      },
+      "timeZone": {
+        "type": "string"
+      }
+    }
+  }
+}
